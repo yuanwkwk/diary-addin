@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diary Settings</title>
+
+  <!-- Office.js — load first, synchronously -->
+  <script
+    type="text/javascript"
+    src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js">
+  </script>
+
+  <!-- Fabric UI icons (lightweight subset) -->
+  <link
+    rel="stylesheet"
+    href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.1.0/css/fabric.min.css"
+  />
+
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body class="ms-Fabric ms-font-m">
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <header class="diary-header">
+    <span class="diary-header__icon">📔</span>
+    <div class="diary-header__text">
+      <h1 class="ms-font-xl diary-header__title">Word Diary</h1>
+      <p  class="ms-font-xs diary-header__sub">Settings &amp; Statistics</p>
+    </div>
+  </header>
+
+  <!-- ── Quick Actions ──────────────────────────────── -->
+  <section class="diary-section" aria-labelledby="actions-heading">
+    <h2 id="actions-heading" class="diary-section__title ms-font-m">Quick Actions</h2>
+
+    <div class="diary-btn-group">
+      <button id="btn-new-entry"
+              class="diary-btn diary-btn--primary ms-Button ms-Button--primary"
+              aria-label="Add New Diary Entry">
+        <span class="diary-btn__icon">➕</span> New Entry
+      </button>
+
+      <button id="btn-refresh-index"
+              class="diary-btn diary-btn--default ms-Button"
+              aria-label="Rebuild Table of Contents">
+        <span class="diary-btn__icon">🔄</span> Refresh Index
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Statistics ─────────────────────────────────── -->
+  <section class="diary-section" aria-labelledby="stats-heading">
+    <h2 id="stats-heading" class="diary-section__title ms-font-m">Document Statistics</h2>
+
+    <div class="diary-stats-grid">
+      <div class="diary-stat-card" id="card-entries">
+        <span class="diary-stat-card__value" id="stat-entry-count">—</span>
+        <span class="diary-stat-card__label">Entries</span>
+      </div>
+      <div class="diary-stat-card" id="card-words">
+        <span class="diary-stat-card__value" id="stat-word-count">—</span>
+        <span class="diary-stat-card__label">Words</span>
+      </div>
+    </div>
+
+    <!-- Over-limit warning (hidden by default) -->
+    <div id="warn-overlimit" class="diary-alert diary-alert--warn" hidden>
+      <span class="diary-alert__icon">⚠️</span>
+      <p class="diary-alert__msg">
+        You have more than <strong>50 entries</strong>. Consider splitting
+        this diary file by month or year to keep it manageable.
+      </p>
+    </div>
+
+    <button id="btn-load-stats"
+            class="diary-btn diary-btn--ghost ms-Button"
+            aria-label="Refresh statistics">
+      🔁 Refresh Stats
+    </button>
+  </section>
+
+  <!-- ── Entry List Preview ─────────────────────────── -->
+  <section class="diary-section" aria-labelledby="entries-heading">
+    <h2 id="entries-heading" class="diary-section__title ms-font-m">
+      Entry List <span class="diary-section__sub">(newest first)</span>
+    </h2>
+
+    <ul id="entry-list" class="diary-entry-list" aria-live="polite">
+      <li class="diary-entry-list__empty">Loading entries…</li>
+    </ul>
+  </section>
+
+  <!-- ── Settings (Placeholder) ─────────────────────── -->
+  <section class="diary-section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="diary-section__title ms-font-m">Settings</h2>
+
+    <form id="settings-form" class="diary-settings-form" novalidate>
+
+      <label class="diary-field" for="set-date-format">
+        <span class="diary-field__label ms-font-s">Date Format</span>
+        <select id="set-date-format" class="diary-field__control" disabled>
+          <option value="YYYY/MM/DD" selected>YYYY/MM/DD (default)</option>
+          <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+          <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+        </select>
+        <span class="diary-field__hint ms-font-xs">
+          Changing format will not rename existing entries.
+        </span>
+      </label>
+
+      <label class="diary-field" for="set-max-entries">
+        <span class="diary-field__label ms-font-s">Warning Threshold</span>
+        <input id="set-max-entries"
+               class="diary-field__control"
+               type="number"
+               min="10" max="500"
+               value="50"
+               disabled />
+        <span class="diary-field__hint ms-font-xs">
+          Show split-document warning above this count.
+        </span>
+      </label>
+
+      <p class="diary-settings-form__note ms-font-xs">
+        ⚙️ Additional settings coming in a future release.
+      </p>
+    </form>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="diary-footer ms-font-xs">
+    Word Diary Add-in · v1.0.0 · Office.js + WPS compatible
+  </footer>
+
+  <!-- ── Status bar (shared with diary-core feedback) ── -->
+  <div id="status-bar"
+       class="diary-status-bar ms-font-xs"
+       aria-live="assertive"
+       role="status">
+  </div>
+
+  <!-- Task-pane controller -->
+  <script type="text/javascript" src="taskpane.js"></script>
+</body>
+</html>
