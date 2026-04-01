@@ -112,6 +112,9 @@ module.exports = {
 
         // Icons (optional — skipped silently if assets/ is empty)
         { from: "assets", to: "assets", noErrorOnMissing: true },
+
+        // Manifest XML (for WPS Office — must be served via HTTPS)
+        { from: "manifest.xml", to: "manifest.xml" },
       ],
     }),
   ],
