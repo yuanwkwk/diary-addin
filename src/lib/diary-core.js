@@ -93,8 +93,16 @@ export async function addNewEntry() {
       writePara.getRange("End").select();
       await context.sync();
 
+      // ── Auto-refresh index ────────────────────────────────────────────
+      // Re-scan now that the new entry is in the document, then rebuild the
+      // index content control in the same Word.run() to avoid a second round-trip.
+      const { entries: allEntries, _loadedParas: allParas } = await scanEntries(context);
+      await ensureHeadingBookmarks(context, allEntries, allParas);
+      const indexOoxml = buildIndexOoxml(allEntries);
+      await upsertIndexContentControl(context, indexOoxml);
+
       // ── Entry-count warning ───────────────────────────────────────────
-      const total = existing.length + 1;
+      const total = allEntries.length;
       if (total > CONSTANTS.MAX_ENTRIES) {
         showStatus(
           `⚠️ ${total} entries — consider splitting this file by month or year.`,
